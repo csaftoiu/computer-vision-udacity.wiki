@@ -9,8 +9,26 @@ It's different from **computer photography**, which is about going from a light 
 # Applications
 
 * Surveillance
+  * Track people
 * Building 3D models
+  * Go from set of flat images, to 3D models
+  * Kinect was able to go from image, to depth image, to skeletal reconstruction (using some machine learning techniques as well)
 * Motion capture
+* OCR 
+  * License plate reader
+  * Handwritten digit recognition: zip codes, checks, etc.
+* Face Recognition
+  * Face Log-in - recognizes face, logs onto computer
+  * Camera detect faces, only take picture when people are smiling and not blinking
+* Object Recognition
+  * In supermarkets
+  * Point phone at a monument, figures out which one it is and pulls up info
+  * Smart cars:
+    * recognize pedestrians
+    * proximity for rear/front
+  * Sports:
+    * first down line
+    * offsides line
 
 # Why study it?
 
