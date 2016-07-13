@@ -16,6 +16,16 @@ This is a 2-dimensional function, of course. Now you can smooth the function and
 
 Color images just have `f(x, y) = [r(x, y), g(x, y), b(x, y)]`, i.e. a vector of three functions.
 
+## Noise
+
+Noise is just another function you add to your image function to get a new function.
+
+### Types of Noise
+
+* **Salt and Pepper Noise** - random black & white pixels
+* **Impulse Noise** - random white pixels
+* **Gaussian Noise** - intensity variations according to a normal distribution. This is the **most common type of noise**.
+
 
 
 
