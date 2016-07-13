@@ -1,4 +1,4 @@
 * [[Intro]]
 * [[Images as Functions]]
-* [[Filtering]]
+* [[Averaging / Cross-Correlation]]
 * [[SIFT]]
