@@ -30,7 +30,7 @@ Say you are finding the target `G[i, j]`, the target pixel at `i, j`, and your s
 
 You have a parameter `k` which is the amount to go left and right, e.g. a `k` of `1` means a `3x3` mask. So you sum them together:
 
-    G[i, j] = sum(H[u, v] * F[i + u, j + v] for u in range(-k, k) for v in range(-k, k))
+    G[i, j] = sum of (H[u, v] * F[i + u, j + v]) for u in [-k, k] for v in [-k ,k]
 
 That's it. e.g. `H` may be:
 
