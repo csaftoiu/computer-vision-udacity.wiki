@@ -21,3 +21,29 @@ Treat pixels that are further away as less important.
     ![image](https://cloud.githubusercontent.com/assets/43113/16821937/1e83f628-490e-11e6-9670-75f12e7d3122.png)
 
 Non-uniform is smoother.
+
+# Cross-Correlation
+
+**Cross-correlation** is literally just a weighted moving average.
+
+Say you are finding the target `G[i, j]`, the target pixel at `i, j`, and your source is `F[i, j]`. 
+
+You have a parameter `k` which is the amount to go left and right, e.g. a `k` of `1` means a `3x3` mask. So you sum them together:
+
+    G[i, j] = sum of (H[u, v] * F[i + u, j + v]) for u in [-k, k] for v in [-k ,k]
+
+That's it. e.g. `H` may be:
+
+      |-1  0  1
+    --+--------
+    -1| 1  1  1
+     0| 1  5  1
+     1| 1  1  1
+
+(but you'd divide by 13 to sum them to 1).
+
+`G` here is known as the **cross-correlation** of H and F, aka G = H ⨂ F. 
+
+`H` is known as the **mask** or **kernel**. It's just the matrix of linear weights that is used.
+
+
