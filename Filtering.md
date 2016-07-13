@@ -20,6 +20,4 @@ Treat pixels that are further away as less important.
 
     ![image](https://cloud.githubusercontent.com/assets/43113/16821937/1e83f628-490e-11e6-9670-75f12e7d3122.png)
 
-
-
-
+Non-uniform is smoother.
