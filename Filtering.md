@@ -46,4 +46,16 @@ That's it. e.g. `H` may be:
 
 `H` is known as the **mask** or **kernel**. It's just the matrix of linear weights that is used.
 
+# Gaussian Filter
 
+This is a filter where the mask/kernel is an approximation of a Gaussian function.
+
+In 2 dimensions the circularly symmetric Gaussian function is:
+
+![image](https://cloud.githubusercontent.com/assets/43113/16848330/26d7152a-49aa-11e6-9dc7-c87f5aa41c12.png)
+
+## Isotropic 
+
+This filter is **isotropic**, which is just a fancy word for "circularly symmetric".
+
+So any isotropic filter, is circularly symmetric.
