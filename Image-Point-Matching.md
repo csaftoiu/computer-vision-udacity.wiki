@@ -9,7 +9,7 @@ To match same object in multiple images:
 ## Matching with Features
 
 * Must find the same points in independent images of the same object, to have a chance of matching them
-* Must correctly match the corresponding points
+* Must correctly match the corresponding points - should be distinct enough that can find the correspondences
 
 ## Applications
 
