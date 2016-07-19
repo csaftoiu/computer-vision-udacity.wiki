@@ -10,6 +10,8 @@ To match same object in multiple images:
 
 * Must find the same points in independent images of the same object, to have a chance of matching them
 * Must correctly match the corresponding points - should be distinct enough that can find the correspondences
+* Want way fewer features than pixels (compact & efficient)
+* Descriptor should be fairly local (based upon just the immediately surrounding pixels)
 
 ## Applications
 
