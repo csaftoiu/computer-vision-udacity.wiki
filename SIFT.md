@@ -26,6 +26,12 @@ Harris is no good because it is not rotation invariant, and it's not illuminatio
 
     ![image](https://cloud.githubusercontent.com/assets/43113/16934344/33058be8-4d0a-11e6-970c-6989c13eefcf.png)
 
+  * Now just re-adjust the orientation so that is the new north. Now any descriptor we build is invariant to x/y, to scale (because of the previous methods), and now to rotation.
+  * NOTE: The histogram may be tied, but actually you smooth the histogram and pick the peak:
+
+    ![image](https://cloud.githubusercontent.com/assets/43113/16934448/3542785c-4d0b-11e6-94db-519743ce6c32.png)
+
+
 * Create a descriptor from the oriented keypoints
 
 ## Matching
