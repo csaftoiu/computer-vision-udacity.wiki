@@ -5,5 +5,7 @@
 * [[Linearity and Convolution]]
 * Features
   * [[Image Point Matching]]
-  * [[Finding Corners]] (a.k.a. Harris Corners)
+  * Finding Corners
+    * [[Harris Corners]]
+    * [[Other Corners]]
   * [[SIFT]]
