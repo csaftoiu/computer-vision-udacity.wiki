@@ -199,7 +199,3 @@ Thus you don't even need to compute the eigenvalues!
 * Find the local maxima of R. These are your corners!
     * Use nonmaximum suppression. That is, if there's a very high value, but an even higher
 one next to it, you only use the one next to it - discard the nonmaximum ones.
-
-
-
-
