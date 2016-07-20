@@ -47,15 +47,15 @@ A bit uglier:
 
 Basically it's doing the partial derivatives and representing the sums and multiplications via matrices.
 
-### Stepping Through the Expansion
+## Stepping Through the Expansion
 
-#### Derivatives
+### Derivatives
 
 To calculate the derivative in the ∆x direction, this translates to the *image gradient*, which we can write I_x(x + ∆x, y + ∆y). 
 
 For the second derivatives, you get I_xx, but also the cross-derivatives I_xy and I_yx. 
 
-#### Cancelling Out the Zero Terms
+### Cancelling Out the Zero Terms
 
 The expansion is **greatly simplified** because ∆x and ∆y are actually 0, 0, since the Taylor expansion is using E(0, 0), E'(0, 0), etc., in all its terms.
 
@@ -67,15 +67,15 @@ Then we get some terms cancelling out to zero. So, we get:
 
 Where:
 
-    Euu(0, 0) = sum(x, y) [2 * w(x, y) * Ix²(x, y)]
-    Evv(0, 0) = sum(x, y) [2 * w(x, y) * Iy²(x, y)]
+    Euu(0, 0) = sum(x, y) [2 * w(x, y) * I²x(x, y)]
+    Evv(0, 0) = sum(x, y) [2 * w(x, y) * I²y(x, y)]
     Euv(0, 0) = sum(x, y) [2 * w(x, y) * Ix(x, y) * Iy(x, y)]
 
 Simple!
 
 All we end up having are the first derivatives with respect to x and y. All the second derivatives cancel out.
 
-#### As a Matrix
+### As a Matrix
 
 The `1/2` term and the `2` terms in all the sums cancel out.
 
@@ -91,7 +91,9 @@ Where:
     M = sum(x, y) w(x, y) * [             ]
                             [IxIy     I²y ]
 
-#### As an Outer Product of the Gradient Vectors
+## Interpreting This Matrix
+
+### As an Outer Product of the Gradient Vectors
 
 Consider ∇I to be the gradient vector `[Ix Iy]`. 
 
@@ -105,12 +107,51 @@ The outer product component itself is a **rank 1 matrix**. This means the matrix
 
 Thus in order for this to be well-behaved - to actually get a "nice" `M`, that is a strong rank 2 `M` - we'll need to sum a lot of linearly independent outer products. In other words, gradients in different directions - or, a corner!
 
-#### As an Ellipse
+### As an Ellipse
 
-The graph of this **approximation** of E(∆x, ∆y) is a quadratic form:
+The graph of this **approximation** of E(∆x, ∆y) is a quadratic form (z axis is the value of E):
 
 ![image](https://cloud.githubusercontent.com/assets/43113/17004353/702cb034-4e89-11e6-886f-6aa5779edf0f.png)
 
-If you take each horizontal slice of this form, you get an ellipse! And indeed, if you write out the equation, you will see it is the equation of an ellipse in ∆x, ∆y space!
+If you take each horizontal slice of this form (i.e. those places where the function has the same value), you get an ellipse! And indeed, if you write out the equation, you will see it is the equation of an ellipse in ∆x, ∆y space!
 
 ![image](https://cloud.githubusercontent.com/assets/43113/17004387/8a57a748-4e89-11e6-9f39-4ea75bab72b8.png)
+
+### Matrix of the Error on Aligned Axes
+
+The matrix, again, is:
+
+                            [ I²x(x, y)             Ix(x, y) * Iy(x, y) ]
+    M = sum(x, y) w(x, y) * [                                           ]
+                            [Ix(x, y) * Iy(x, y)    I²y(x, y)           ]
+
+Let's take the case where every gradient is either fully horizontal, or fully vertical, but not both. The Ix * Iy term will always be zero, since one or the other will be zero. However, all the horizontal gradients and all the vertical gradients will accumulate. 
+
+Thus M, **in the case of this only horizontal or vertical gradient**, will look like this:
+
+        [ λx  0  ]
+    M = [        ]
+        [ 0   λy ]
+
+What if λx is small? It means there aren't a lot of horizontal gradients. What if λy is small? It means there aren't a lot of vertical gradients. 
+
+So, to find **a good corner**, you want both λx and λy to be large!
+
+### Diagonalization
+
+We can apply a rotation `R`, and then unrotate it at the end, to write each matrix M like this:
+
+              [ λx  0  ]
+    M = R-1 * [        ] * R
+              [ 0   λy ]
+
+(**NOTE: not sure why the gradients can always be aligned like this.**)
+
+Thus `R` gives us the angle of the ellipse, and the axis lengths of the ellipse are given by λx and λy.
+
+If the ellipse is narrow, it means **fast change** - don't need a lot of change in that direction to get a different E. If it's wide, it means it is slow change.
+
+If it never changes, it is infinitely wide!
+
+### 
+
