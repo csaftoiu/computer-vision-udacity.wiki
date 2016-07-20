@@ -5,4 +5,5 @@
 * [[Linearity and Convolution]]
 * Features
   * [[Image Point Matching]]
+  * [[Finding Corners]]
   * [[SIFT]]
