@@ -6,7 +6,7 @@
 
 Corner changes whichever way you move.
 
-# Harris Corners
+# Harris Corners - Build-up
 
 ## Error Function
 
@@ -61,15 +61,15 @@ The expansion is **greatly simplified** because ∆x and ∆y are actually 0, 0,
 
 Then we get some terms cancelling out to zero. So, we get:
 
-                   1        [Euu(0, 0)     Euv(0, 0)] [u]
-    E(∆x, ∆y) ~=~ --- [u v] [                       ] [ ]
-                   2        [Euv(0, 0)     Evv(0, 0)] [v]
+                   1          [E∆x∆x(0, 0)     E∆x∆y(0, 0)] [∆x]
+    E(∆x, ∆y) ~=~ --- [∆x ∆y] [                           ] [  ]
+                   2          [E∆x∆y(0, 0)     E∆y∆y(0, 0)] [∆y]
 
 Where:
 
-    Euu(0, 0) = sum(x, y) [2 * w(x, y) * I²x(x, y)]
-    Evv(0, 0) = sum(x, y) [2 * w(x, y) * I²y(x, y)]
-    Euv(0, 0) = sum(x, y) [2 * w(x, y) * Ix(x, y) * Iy(x, y)]
+    E∆x∆x(0, 0) = sum(x, y) [2 * w(x, y) * I²x(x, y)]
+    E∆y∆y(0, 0) = sum(x, y) [2 * w(x, y) * I²y(x, y)]
+    E∆x∆y(0, 0) = sum(x, y) [2 * w(x, y) * Ix(x, y) * Iy(x, y)]
 
 Simple!
 
@@ -81,11 +81,11 @@ The `1/2` term and the `2` terms in all the sums cancel out.
 
 We can also factor out the `w(x, y)` from all the sums. We can write it out like this:
 
-                              [u]
-    E(∆x, ∆y) ~=~ [u v] * M * [ ]
-                              [v]
+                                [∆x]
+    E(∆x, ∆y) ~=~ [∆x ∆y] * M * [  ]
+                                [∆y]
 
-Where:
+Where M is<a name="m-formula">:
 
                             [ I²x     IxIy]
     M = sum(x, y) w(x, y) * [             ]
@@ -95,7 +95,7 @@ Where:
 
 ### As an Outer Product of the Gradient Vectors
 
-Consider ∇I to be the gradient vector `[Ix Iy]`. 
+Let `∇I` be the gradient vector `[Ix Iy]`. 
 
 The above inner matrix there in `M` is actually just ∇I(∇I)^T! That is, it's an **outer product**.
 
@@ -123,7 +123,7 @@ The matrix, again, is:
 
                             [ I²x(x, y)             Ix(x, y) * Iy(x, y) ]
     M = sum(x, y) w(x, y) * [                                           ]
-                            [Ix(x, y) * Iy(x, y)    I²y(x, y)           ]
+                            [ Ix(x, y) * Iy(x, y)   I²y(x, y)           ]
 
 Let's take the case where every gradient is either fully horizontal, or fully vertical, but not both. The Ix * Iy term will always be zero, since one or the other will be zero. However, all the horizontal gradients and all the vertical gradients will accumulate. 
 
@@ -184,8 +184,18 @@ Now, remember that:
 * The **determinant** `det(M)` of a 2x2 matrix [a b | c d] is a*d - b*c. In the case of the diagonal matrix above, it's just λx * λy. Further, [**the determinant of a matrix is equal to the product of its eigenvalues**](http://math.stackexchange.com/questions/507641/show-that-the-determinant-of-a-is-equal-to-the-product-of-its-eigenvalues)!
 * The **trace** `trace(M)` of a 2x2 matrix is the sum of the main diagonal, which in this case is λx + λy. Further, [**the trace of a matrix is equal to the sum of its eigenvalues**](http://math.stackexchange.com/questions/546155/proof-that-the-trace-of-a-matrix-is-the-sum-of-its-eigenvalues)!
 
-So the above can be re-written as:
+So the above can be re-written as<a name="r-formula">:
 
     R = det(M) - alpha * trace(M)² 
 
 Thus you don't even need to compute the eigenvalues!
+
+# Harris Corners - Algorithm!
+
+* Compute Ix, Iy at each pixel - here we use the **Gaussian derivative**.
+* Compute [M](#m-formula) in a 2D Gaussian window around each pixel.
+* Compute [R](#r-formula) as above.
+* Threshold R
+* Find the local maxima of R - these are your corners!
+
+
