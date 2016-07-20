@@ -30,16 +30,16 @@ We want small shifts, where ∆x and ∆y are near 0, 0 - even sub-pixel values.
 
 We're looking for a small ∆x and ∆y leading to a large change in any direction.
 
-### Taylor Expansions
+## Taylor Expansions
 
 We want the second-order Taylor expansion - a quadratic approximation for small ∆x and ∆ys.
 
-#### One-Dimensional 
+### One-Dimensional 
 The second-order taylor expansion says that, the value of F at a ∂x is about equal to `F(0) + F'(0)*∂x + F''(0)*∂x / 2`.
 
 Now just need its first and second derivatives. 
 
-#### Two-Dimensional
+### Two-Dimensional
 
 A bit uglier:
 
@@ -153,5 +153,39 @@ If the ellipse is narrow, it means **fast change** - don't need a lot of change 
 
 If it never changes, it is infinitely wide!
 
-### 
+### Eigenvalues
 
+The nice thing is - the above is exactly **the eigenvalues of M**! Which, we know how to compute. We don't care about the rotation to determine cornerness, any rotation will do.
+
+Thus we can interpret the eigenvalues like so:
+
+![image](https://cloud.githubusercontent.com/assets/43113/17005015/bdcafc94-4e8c-11e6-9b45-2e5e7e29c33d.png)
+
+* If both are small, it is flat. 
+* If one is large and the other is small, that's an edge.
+* If both are large, then we have a corner!
+
+## Harris Corner Response Function
+
+You don't even need the eigenvalues!
+
+Harris & Stephens came up with this response function:
+
+    R = λx * λy - alpha (λx + λy)²
+ 
+`alpha` is empirically determined, and ranges from 0.04 to 0.06 .
+
+Basically, if the product of the eigenvalues - that ellipse axis length as described above which determines how much the gradient changes in each direction - is somewhat larger than the sum squared, it means they are both large values and thus it's a good corner. But if it's about the same or smaller, it means one axis dominates and it's not a good corner:
+
+![image](https://cloud.githubusercontent.com/assets/43113/17005187/b2a0935a-4e8d-11e6-97b3-6c7e37065b35.png)
+
+Now, remember that:
+
+* The **determinant** `det(M)` of a 2x2 matrix [a b | c d] is a*d - b*c. In the case of the diagonal matrix above, it's just λx * λy. Further, [**the determinant of a matrix is equal to the product of its eigenvalues**](http://math.stackexchange.com/questions/507641/show-that-the-determinant-of-a-is-equal-to-the-product-of-its-eigenvalues)!
+* The **trace** `trace(M)` of a 2x2 matrix is the sum of the main diagonal, which in this case is λx + λy. Further, [**the trace of a matrix is equal to the sum of its eigenvalues**](http://math.stackexchange.com/questions/546155/proof-that-the-trace-of-a-matrix-is-the-sum-of-its-eigenvalues)!
+
+So the above can be re-written as:
+
+    R = det(M) - alpha * trace(M)² 
+
+Thus you don't even need to compute the eigenvalues!
