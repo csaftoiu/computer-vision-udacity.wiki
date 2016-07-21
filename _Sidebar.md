@@ -8,4 +8,8 @@
   * Finding Corners
     * [[Harris Corners]]
     * [[Other Corners]]
+  * [[Scale Invariance]]
   * [[SIFT]]
+  * [[Matching]]
+  * [[Robust Error Functions]]
+  * [[RANSAC]]
