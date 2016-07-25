@@ -11,5 +11,6 @@
   * [[Scale Invariance]]
   * [[SIFT]]
   * [[Matching]]
+  * [[Object Recognition]]
   * [[Robust Error Functions]]
   * [[RANSAC]]
