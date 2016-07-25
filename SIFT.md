@@ -49,29 +49,6 @@ Harris is no good because it is not rotation invariant, and it's not illuminatio
 
 The above numbers - 8 histogram bins, 4x4 descriptor size - were empirically motivated by running on a test set of images which they subjected to scaling, illumination, noise, rotation, affine transforms, etc. They picked those parameters that did best.
 
-# Matching
-
-*(See also: [[Matching]] section.)*
-
-Take best 2 matches and do the ratio test to not get bad keypoints.
-
-## Brute Force
-
-Just try everything to everything else. 
-
-Brute-force matching can be really slow. How to speed it up?
-
-## Wavelet Hashing
-
-Summary: compute wavelets of your vectors, say three wavelets, each with 
-10 values with overlapping borders. Then you have 1000 bins, place each
-vector to match in the bin, and only do brute force within the bin.
-
-## k-d tree
-
-Put all the training set in a *k-dimensional tree*, you get `log n` 
-lookup instead.
-
 # Tutorial Links
 
 * http://aishack.in/tutorials/sift-scale-invariant-feature-transform-introduction/
