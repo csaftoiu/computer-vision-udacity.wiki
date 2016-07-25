@@ -1,4 +1,4 @@
-# 3D Object Recognition
+# Object Recognition
 
 ## Training
 
