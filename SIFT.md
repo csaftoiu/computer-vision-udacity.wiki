@@ -32,7 +32,7 @@ Harris is no good because it is not rotation invariant, and it's not illuminatio
     ![image](https://cloud.githubusercontent.com/assets/43113/16934448/3542785c-4d0b-11e6-94db-519743ce6c32.png)
 
 * Create a descriptor from the oriented keypoints 
-
+  * Normalize: take the window of whatever scale, rotate it to the common orientation, scale it to a uniform size (small scale --> blow it up, large scale --> shrink it down).
   * Take the 16x16 surrounding pixels
   * Compute gradient orientations at each pixel
   * Smooth them by a 2-d Gaussian (so the center orientations matter more)
