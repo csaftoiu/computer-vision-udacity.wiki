@@ -199,3 +199,27 @@ Thus you don't even need to compute the eigenvalues!
 * Find the local maxima of R. These are your corners!
     * Use nonmaximum suppression. That is, if there's a very high value, but an even higher
 one next to it, you only use the one next to it - discard the nonmaximum ones.
+
+# Properties of Harris Corners
+
+## Rotation Invariant
+
+The Harris value wouldn't change at all. The ellipse (as above) would rotate, but the shape of it wouldn't change.
+
+## Intensity Invariant
+
+The Harris value is only from derivatives, which aren't affected by additions and constant multiplication (just everything is shifted by the same amount). So, mostly invariant to additive and multiplicative changes. 
+
+May have to mess with your threshold a bit:
+
+![image](https://cloud.githubusercontent.com/assets/43113/17117850/fe7ed096-5272-11e6-8287-3ebcd7368d74.png)
+
+## **Not** Scale Invariant!
+
+The same window on a different scale, just gives different results:
+
+![image](https://cloud.githubusercontent.com/assets/43113/17117862/0e91b156-5273-11e6-9289-b4fbbb0b3a2c.png)
+
+
+
+
