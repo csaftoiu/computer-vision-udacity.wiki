@@ -51,6 +51,8 @@ The above numbers - 8 histogram bins, 4x4 descriptor size - were empirically mot
 
 # Matching
 
+*(See also: [[Matching]] section.)*
+
 Take best 2 matches and do the ratio test to not get bad keypoints.
 
 ## Brute Force
