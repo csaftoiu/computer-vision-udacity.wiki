@@ -1,6 +1,8 @@
 # Feature-Based Alignment Algorithm
 
-## Outline
+## Overview
+
+What we want, ultimately:
 
 1. Extract features - yep, SIFT
 2. Compute "putative" matches, i.e. potential matches - yep, brute-force nearest neighbor or kd-tree, etc.
