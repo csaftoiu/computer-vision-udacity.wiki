@@ -12,7 +12,7 @@
     * [[SIFT]]
   * Matching Keypoints
     * [[Matching]]
-  * Matching Objects with Model Fitting:
+  * Object Recognition with Model Fitting:
     * [[Object Recognition]]
     * [[Robust Error Functions]]
     * [[RANSAC]]
