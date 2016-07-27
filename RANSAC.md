@@ -94,12 +94,14 @@ Nicely enough, this *is not affected by the number of putative matches*!
 
 It only depends on the *percentage of incorrect ones*. 
 
+#### Adaptive N
 
+Start off assuming 100% are outliers - so the outlier ratio e = 1.0, and the num samples needed is N = infinity.
 
+Pick a sample, compute the number of inliers. Set e' to `1 - num_inliers / total_points`. If e' < e, set e = e' and recompute N from e:
 
+    N = log(1 - p) / log(1 - (1 - e)^s)
 
+Increase sample_count by 1, repeat until sample_count >= N. 
 
-
-
-
-
+If the object isn't there, this may go on for a while... so you may want to terminate early?
