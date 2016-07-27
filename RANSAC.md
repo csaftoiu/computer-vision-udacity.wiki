@@ -8,6 +8,8 @@ Now we want to find some transform T using *some* of the matches, and then *veri
 
 Then we would loop until we find the best one.
 
+This is implemented in OpenCV in [findHomography](http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_feature2d/py_feature_homography/py_feature_homography.html).
+
 ## The Problem - Finding Consistent Matches
 
 Some putative ("best") matches are correct. Some are not. 
@@ -105,3 +107,10 @@ Pick a sample, compute the number of inliers. Set e' to `1 - num_inliers / total
 Increase sample_count by 1, repeat until sample_count >= N. 
 
 If the object isn't there, this may go on for a while... so you may want to terminate early?
+
+## The Not-So-Good
+
+Not so good at getting multiple fits.
+
+Really not good for approximate models (e.g. kind of a plane, but not really a plane).
+
