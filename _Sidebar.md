@@ -12,5 +12,5 @@
   * [[SIFT]]
   * [[Matching]]
   * [[Object Recognition]]
-  * [[Robust Error Functions]]
+  * Model Fitting with [[Robust Error Functions]]
   * [[RANSAC]]
