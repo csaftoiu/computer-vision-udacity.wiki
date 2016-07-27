@@ -5,13 +5,14 @@
 * [[Linearity and Convolution]]
 * Features
   * [[Image Point Matching]]
-  * Finding Corners
+  * Finding Keypoints
     * [[Harris Corners]]
     * [[Other Corners]]
-  * [[Scale Invariance]]
-  * [[SIFT]]
-  * [[Matching]]
-  * [[Object Recognition]]
+    * [[Scale Invariance]]
+    * [[SIFT]]
+  * Matching Keypoints
+    * [[Matching]]
+    * [[Object Recognition]]
   * Model Fitting:
     * [[Robust Error Functions]]
     * [[RANSAC]]
