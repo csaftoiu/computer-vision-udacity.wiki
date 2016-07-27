@@ -13,6 +13,6 @@
   * Matching Keypoints
     * [[Matching]]
   * Object Recognition with Model Fitting:
-    * [[Object Recognition|Overview]]
+    * [[Overview|Object Recognition]]
     * [[Robust Error Functions]]
     * [[RANSAC]]
